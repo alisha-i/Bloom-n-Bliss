@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Bloom & Bliss</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Auth Guard -->
+    <script>
+      (function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const currentPath = window.location.pathname.toLowerCase();
+        let pageName = currentPath.split('/').pop();
+        if (!pageName || pageName === '') pageName = 'index.html';
+        const publicFiles = ['index.html', 'login.html', 'signup.html'];
+        if (!currentUser && !publicFiles.includes(pageName)) {
+          window.location.replace('login.html?redirect=' + encodeURIComponent(pageName));
+        }
+      })();
+    </script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar removed -->
+
+    
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top py-1" style="background-color: transparent;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-rose-gold" href="index.html" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; line-height: 1;">
+                <i class="fa-solid fa-seedling"></i>
+                <div class="d-flex flex-column">
+                    <span>Bloom & Bliss</span>
+                    <span style="font-family: 'Poppins', sans-serif; font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; color: #888;">Floral Boutique</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-4 text-rose-gold"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="occasions.html">Occasions</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="contact.html">Contact</a></li>
+                </ul>
+                
+                                <ul class="navbar-nav nav-icons flex-row justify-content-center mt-3 mt-lg-0 gap-4 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="wishlist.html" aria-label="Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                            <span id="wishlist-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="cart.html" aria-label="Cart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5" href="login.html" aria-label="User Profile"><i class="fa-regular fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-cream mt-5" style="padding-top: 100px; padding-bottom: 60px;">
+        <div class="container text-center">
+            <h1 class="fade-up">Shopping Cart</h1>
+        </div>
+    </section>
+
+    <!-- Cart Layout -->
+    <section class="py-5">
+        <div class="container fade-up delay-100">
+            <div class="row g-5">
+                
+                <!-- Cart Items (Table on Desktop, Cards on Mobile) -->
+                <div class="col-lg-8">
+                    <div class="table-responsive d-none d-md-block">
+                        <table class="table table-hover align-middle border-bottom">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="border-top-0 text-muted fw-medium pb-3">Product</th>
+                                    <th scope="col" class="border-top-0 text-muted fw-medium pb-3">Price</th>
+                                    <th scope="col" class="border-top-0 text-muted fw-medium pb-3 text-center">Quantity</th>
+                                    <th scope="col" class="border-top-0 text-muted fw-medium pb-3 text-end">Subtotal</th>
+                                    <th scope="col" class="border-top-0"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-desktop-body"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mobile Cart Cards -->
+                    <div class="d-md-none" id="cart-mobile-container"></div><!-- Coupon -->
+
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="col-lg-4 fade-up delay-200">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-beige">
+                        <h4 class="mb-4">Cart Totals</h4>
+                        
+                        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="fw-medium" id="cart-subtotal"><span class="fw-medium">$90.00</span>.00</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-4 pb-3 border-bottom">
+                            <span class="text-muted">Shipping</span>
+                            <div class="text-end">
+                                <span class="fw-medium">Free Shipping</span>
+                                <div class="small text-muted mt-1">To: NY 10001</div>
+                                <a href="#" class="small text-rose-gold text-decoration-none">Change address</a>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fs-5 fw-semibold">Total</span>
+                            <span class="fs-5 fw-semibold text-rose-gold" id="cart-total"><span class="fs-5 fw-semibold text-rose-gold" id="cart-total"><span class="fs-5 fw-semibold text-rose-gold">$90.00</span>.00</span>.00</span>
+                        </div>
+                        
+                        <button id="checkout-btn" class="btn btn-primary w-100 py-3 rounded-3">Proceed to Checkout</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <!-- Order Placed Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+        <div id="orderToast" class="toast align-items-center text-white border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: var(--color-rose-gold);">
+            <div class="d-flex">
+                <div class="toast-body fs-6">
+                    <i class="fa-solid fa-circle-check me-2"></i> Your order is placed!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

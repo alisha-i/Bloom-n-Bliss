@@ -1,0 +1,84 @@
+/* responsive.css - Custom breakpoints for Bloom & Bliss */
+
+/* 
+  Note: We are using Bootstrap 5, which handles most grid responsiveness.
+  This file is for custom component tweaks beyond Bootstrap's built-in breakpoints.
+*/
+
+/* Extra Small (Mobile) */
+@media (max-width: 575.98px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; }
+  h3 { font-size: 1.5rem; }
+  
+  section { padding: 50px 0; }
+  
+  .hero-section {
+    min-height: auto;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    text-align: center;
+  }
+  
+  .hero-content {
+    margin-bottom: 40px;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .hero-buttons .btn {
+    width: 100%;
+    margin-right: 0 !important;
+  }
+  
+  .trust-card {
+    margin-bottom: 20px;
+  }
+  
+  /* Horizontal scroll for categories on mobile */
+  .category-scroll-wrapper {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+  
+  .category-scroll-wrapper::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+  
+  .category-scroll-wrapper .col-6 {
+    flex: 0 0 60%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Small (Tablets in portrait) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .hero-section {
+    text-align: center;
+  }
+  .hero-content {
+    margin-bottom: 40px;
+  }
+}
+
+/* Medium (Tablets in landscape) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* Navbar adjustments for tablet */
+}
+
+/* Large (Desktops) */
+@media (min-width: 992px) {
+  /* Navbar hover effects on desktop only */
+  .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0; 
+  }
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Bloom & Bliss</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Auth Guard -->
+    <script>
+      (function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const currentPath = window.location.pathname.toLowerCase();
+        let pageName = currentPath.split('/').pop();
+        if (!pageName || pageName === '') pageName = 'index.html';
+        const publicFiles = ['index.html', 'login.html', 'signup.html'];
+        if (!currentUser && !publicFiles.includes(pageName)) {
+          window.location.replace('login.html?redirect=' + encodeURIComponent(pageName));
+        }
+      })();
+    </script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar removed -->
+
+    
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top py-1" style="background-color: transparent;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-rose-gold" href="index.html" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; line-height: 1;">
+                <i class="fa-solid fa-seedling"></i>
+                <div class="d-flex flex-column">
+                    <span>Bloom & Bliss</span>
+                    <span style="font-family: 'Poppins', sans-serif; font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; color: #888;">Floral Boutique</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-4 text-rose-gold"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="occasions.html">Occasions</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium active" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="contact.html">Contact</a></li>
+                </ul>
+                
+                                <ul class="navbar-nav nav-icons flex-row justify-content-center mt-3 mt-lg-0 gap-4 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="wishlist.html" aria-label="Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                            <span id="wishlist-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="cart.html" aria-label="Cart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5" href="login.html" aria-label="User Profile"><i class="fa-regular fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-cream mt-5" style="padding-top: 100px; padding-bottom: 60px;">
+        <div class="container text-center">
+            <h1 class="fade-up">Our Story</h1>
+            <p class="lead text-muted fade-up delay-100 max-w-500 mx-auto" style="max-width: 500px;">Rooted in passion, blossoming with elegance.</p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 fade-up">
+                    <img src="images/gallery/img6.png" alt="Florist working" class="img-fluid rounded-4 shadow-sm w-100 object-fit-cover" style="height: 600px;">
+                </div>
+                <div class="col-lg-6 fade-up delay-200">
+                    <h2 class="mb-4">Cultivating Beauty, <br>One Bloom at a Time</h2>
+                    <p class="text-muted mb-4">Founded in 2018, Bloom & Bliss began with a simple belief: flowers are more than just gifts; they are a language of emotion. What started as a small artisan studio has blossomed into a premier destination for luxury floral design.</p>
+                    <p class="text-muted mb-4">We source our stems directly from sustainable farms, ensuring that every petal in your arrangement is as fresh and vibrant as nature intended. Our master florists hand-tie every bouquet with meticulous attention to detail, wrapping them in our signature eco-friendly kraft paper and finishing them with a silk ribbon.</p>
+                    <p class="text-muted mb-4">Whether you are celebrating a milestone, expressing sympathy, or simply brightening someone's day, we are here to help you articulate your feelings through the timeless beauty of flowers.</p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-4 text-center">
+                            <h3 class="text-rose-gold fs-1 mb-1">5+</h3>
+                            <p class="text-muted small">Years of Craft</p>
+                        </div>
+                        <div class="col-4 text-center">
+                            <h3 class="text-rose-gold fs-1 mb-1">50k</h3>
+                            <p class="text-muted small">Happy Clients</p>
+                        </div>
+                        <div class="col-4 text-center">
+                            <h3 class="text-rose-gold fs-1 mb-1">100%</h3>
+                            <p class="text-muted small">Freshness Guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Grid -->
+    <section class="bg-beige py-5">
+        <div class="container py-4">
+            <h2 class="text-center mb-5 fade-up">Our Promise</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4 fade-up delay-100">
+                    <div class="bg-white p-4 rounded-4 h-100 shadow-sm">
+                        <i class="fa-solid fa-leaf text-rose-gold fs-1 mb-3"></i>
+                        <h5>Sustainably Sourced</h5>
+                        <p class="text-muted small mb-0">Partnering exclusively with farms that prioritize eco-friendly practices and fair labor.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up delay-200">
+                    <div class="bg-white p-4 rounded-4 h-100 shadow-sm">
+                        <i class="fa-solid fa-hands-holding-circle text-rose-gold fs-1 mb-3"></i>
+                        <h5>Artisan Crafted</h5>
+                        <p class="text-muted small mb-0">No mass production. Every arrangement is thoughtfully designed and hand-tied by our expert florists.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up delay-300">
+                    <div class="bg-white p-4 rounded-4 h-100 shadow-sm">
+                        <i class="fa-solid fa-truck-fast text-rose-gold fs-1 mb-3"></i>
+                        <h5>White-Glove Delivery</h5>
+                        <p class="text-muted small mb-0">Hand-delivered with care to ensure your gift arrives in absolutely pristine condition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fade-up">What Our Clients Say</h2>
+            <div class="row justify-content-center fade-up delay-100">
+                <div class="col-lg-8">
+                    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators" style="bottom: -50px;">
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active bg-rose-gold" aria-current="true"></button>
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" class="bg-rose-gold"></button>
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" class="bg-rose-gold"></button>
+                        </div>
+                        <div class="carousel-inner text-center px-4">
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+                                <div class="mb-4">
+                                    <i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i>
+                                </div>
+                                <h4 class="mb-4 fw-normal text-muted" style="line-height: 1.8;">"The most stunning flowers I have ever received. The packaging was immaculate, and the roses lasted for nearly two weeks. Absolutely exceptional quality and service."</h4>
+                                <div>
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100&h=100" alt="Sarah J." class="rounded-circle mb-2" style="width: 60px; height: 60px; object-fit: cover;">
+                                    <h6 class="mb-0">Sarah Jenkins</h6>
+                                    <small class="text-muted">New York</small>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+                                <div class="mb-4">
+                                    <i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i>
+                                </div>
+                                <h4 class="mb-4 fw-normal text-muted" style="line-height: 1.8;">"I ordered a bespoke arrangement for my anniversary. The attention to detail and the sheer elegance of the bouquet left my wife speechless. Bloom & Bliss is now my go-to."</h4>
+                                <div>
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100&h=100" alt="David M." class="rounded-circle mb-2" style="width: 60px; height: 60px; object-fit: cover;">
+                                    <h6 class="mb-0">David Mitchell</h6>
+                                    <small class="text-muted">Brooklyn</small>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                            <i class="fa-solid fa-chevron-left text-dark fs-4"></i>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                            <i class="fa-solid fa-chevron-right text-dark fs-4"></i>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <!-- Simplified footer -->
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Bloom & Bliss. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Bloom & Bliss</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Auth Guard -->
+    <script>
+      (function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const currentPath = window.location.pathname.toLowerCase();
+        let pageName = currentPath.split('/').pop();
+        if (!pageName || pageName === '') pageName = 'index.html';
+        const publicFiles = ['index.html', 'login.html', 'signup.html'];
+        if (!currentUser && !publicFiles.includes(pageName)) {
+          window.location.replace('login.html?redirect=' + encodeURIComponent(pageName));
+        }
+      })();
+    </script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar removed -->
+
+    
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top py-1" style="background-color: transparent;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-rose-gold" href="index.html" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; line-height: 1;">
+                <i class="fa-solid fa-seedling"></i>
+                <div class="d-flex flex-column">
+                    <span>Bloom & Bliss</span>
+                    <span style="font-family: 'Poppins', sans-serif; font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; color: #888;">Floral Boutique</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-4 text-rose-gold"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium active" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="occasions.html">Occasions</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="contact.html">Contact</a></li>
+                </ul>
+                
+                                <ul class="navbar-nav nav-icons flex-row justify-content-center mt-3 mt-lg-0 gap-4 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="wishlist.html" aria-label="Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                            <span id="wishlist-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="cart.html" aria-label="Cart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5" href="login.html" aria-label="User Profile"><i class="fa-regular fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Page Header -->
+    <section class="bg-cream mt-5" style="padding-top: 100px; padding-bottom: 60px;">
+        <div class="container text-center">
+            <h1 class="fade-up display-4" style="font-family: 'Playfair Display', serif;">Our Exclusive Collections</h1>
+            <p class="lead text-muted fade-up delay-100 max-w-500 mx-auto" style="max-width: 600px;">Carefully curated arrangements to make every special moment unforgettable.</p>
+        </div>
+    </section>
+
+    <!-- Collection 1: Wedding Collection -->
+    <section class="pt-5 pb-5">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2 style="font-style: italic; color: #d18a99;">Wedding Collection</h2>
+                <p class="text-muted">Elegant and timeless floral designs for your special day.</p>
+            </div>
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/wedding/img1.png" alt="Wedding Bouquet 1" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Classic Bridal Elegance</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$120.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/wedding/img2.png" alt="Wedding Bouquet 2" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Pure White Roses</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$150.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/wedding/img3.png" alt="Wedding Bouquet 3" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Blush Peony Dream</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$135.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/wedding/img4.png" alt="Wedding Bouquet 4" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Romantic Orchids</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$175.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/wedding/img5.png" alt="Wedding Bouquet 5" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Wildflower Medley</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$110.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/wedding/img6.png" alt="Wedding Bouquet 6" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Elegant Centerpiece</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$200.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection 2: Anniversary Collection -->
+    <section class="pt-5 pb-5 bg-white">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2 style="font-style: italic; color: #d18a99;">Anniversary Collection</h2>
+                <p class="text-muted">Celebrate love with our most romantic and luxurious bouquets.</p>
+            </div>
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/anniversary/img1.png" alt="Anniversary Bouquet 1" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Golden Years Roses</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$145.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/anniversary/img2.png" alt="Anniversary Bouquet 2" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Timeless Love</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$160.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/anniversary/img3.png" alt="Anniversary Bouquet 3" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Eternal Passion</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$180.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/anniversary/img4.png" alt="Anniversary Bouquet 4" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Diamond Jubilee</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$195.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/anniversary/img5.png" alt="Anniversary Bouquet 5" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Silver Memories</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$140.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-cream" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/anniversary/img6.png" alt="Anniversary Bouquet 6" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Forever Yours</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$210.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection 3: Birthday Collection -->
+    <section class="pt-5 pb-5">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2 style="font-style: italic; color: #d18a99;">Birthday Collection</h2>
+                <p class="text-muted">Bright, joyful, and vibrant arrangements to make them smile.</p>
+            </div>
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-white" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/birthday/img1.png" alt="Birthday Bouquet 1" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Vibrant Celebration</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$95.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-white" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/birthday/img2.png" alt="Birthday Bouquet 2" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Sunshine Sunflowers</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$85.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-white" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/birthday/img3.png" alt="Birthday Bouquet 3" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Colorful Joy</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$115.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-white" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/birthday/img4.png" alt="Birthday Bouquet 4" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Sweet Surprises</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$105.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-white" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/birthday/img5.png" alt="Birthday Bouquet 5" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Pastel Dreams</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$125.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-up">
+                    <div class="product-card text-center pb-3 shadow-sm border-0 bg-white">
+                        <div class="product-img-wrapper mb-3 bg-white" style="height: 350px; overflow: hidden; border-bottom: 1px solid #f9f0f1;">
+                            <img src="images/birthday/img6.png" alt="Birthday Bouquet 6" class="img-fluid w-100 h-100 object-fit-cover">
+                            </div>
+                        <h5 style="font-family: 'Playfair Display', serif;" class="mt-3">Party Perfect</h5>
+                        <p class="text-rose-gold fw-bold mb-3">$130.00</p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 mb-2 px-3 pb-2">
+                            <button class="btn btn-outline-secondary btn-sm add-to-wishlist-btn" style="border-color: #f9f0f1; color: var(--color-rose-gold);"><i class="fa-regular fa-heart"></i></button>
+                            <button class="btn text-white btn-sm flex-grow-1 add-to-cart-btn" style="background-color: var(--color-rose-gold);">Add to Cart</button>
+                            <button class="btn btn-outline-secondary btn-sm" style="border-color: #f9f0f1; color: var(--color-gray);" data-bs-toggle="modal" data-bs-target="#quickViewModal"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <a href="index.html" class="footer-brand text-rose-gold">Bloom & Bliss</a>
+                    <p class="mb-4 text-muted" style="max-width: 300px;">Premium flowers and thoughtful gifts crafted with love. Bringing elegance to your everyday moments.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="collections.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Delivery Info</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="mb-4">Visit Our Boutique</h5>
+                    <ul class="footer-links">
+                        <li class="mb-3">
+                            <i class="fa-solid fa-location-dot me-2 text-rose-gold"></i> 123 Floral Avenue, Elegance District, NY 10001
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa-solid fa-phone me-2 text-rose-gold"></i> (555) 123-4567
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa-solid fa-envelope me-2 text-rose-gold"></i> hello@bloomandbliss.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p class="mb-3 mb-md-0">&copy; 2026 Bloom & Bliss. All rights reserved.</p>
+                <div class="payment-icons text-muted fs-5 d-flex gap-3">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-amex"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

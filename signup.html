@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Bloom & Bliss</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Auth Guard -->
+    <script>
+      (function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const currentPath = window.location.pathname.toLowerCase();
+        let pageName = currentPath.split('/').pop();
+        if (!pageName || pageName === '') pageName = 'index.html';
+        const publicFiles = ['index.html', 'login.html', 'signup.html'];
+        if (!currentUser && !publicFiles.includes(pageName)) {
+          window.location.replace('login.html?redirect=' + encodeURIComponent(pageName));
+        }
+      })();
+    </script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar removed -->
+
+    
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top py-1" style="background-color: transparent;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-rose-gold" href="index.html" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; line-height: 1;">
+                <i class="fa-solid fa-seedling"></i>
+                <div class="d-flex flex-column">
+                    <span>Bloom & Bliss</span>
+                    <span style="font-family: 'Poppins', sans-serif; font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; color: #888;">Floral Boutique</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-4 text-rose-gold"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="occasions.html">Occasions</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium active" href="contact.html">Contact</a></li>
+                </ul>
+                
+                                <ul class="navbar-nav nav-icons flex-row justify-content-center mt-3 mt-lg-0 gap-4 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="wishlist.html" aria-label="Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                            <span id="wishlist-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="cart.html" aria-label="Cart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5" href="login.html" aria-label="User Profile"><i class="fa-regular fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+        <!-- Page Header -->
+    <section class="bg-cream mt-5" style="padding-top: 100px; padding-bottom: 60px;">
+        <div class="container text-center">
+            <h1 class="fade-up">Create an Account</h1>
+            <p class="text-muted fade-up delay-100">Join us to save your favorite arrangements and track orders</p>
+        </div>
+    </section>
+
+    <!-- Sign Up Form -->
+    <section class="py-5">
+        <div class="container fade-up delay-200">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                        <form id="signupForm">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Full Name</label>
+                                <input type="text" class="form-control py-2 px-3 border-secondary rounded-2" placeholder="Full Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Email Address</label>
+                                <input type="email" class="form-control py-2 px-3 border-secondary rounded-2" placeholder="Email Address" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-muted">Password</label>
+                                <input type="password" class="form-control py-2 px-3 border-secondary rounded-2" placeholder="Password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 mb-4">Create Account</button>
+                            <p class="text-center text-muted mb-0">Already have an account? <a href="login.html" class="text-rose-gold text-decoration-none fw-medium">Login</a></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Bloom & Bliss. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+            btn.style.backgroundColor = '#4CAF50';
+            this.reset();
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.backgroundColor = '';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

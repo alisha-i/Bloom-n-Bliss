@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Elegance Bouquet | Bloom & Bliss</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Auth Guard -->
+    <script>
+      (function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const currentPath = window.location.pathname.toLowerCase();
+        let pageName = currentPath.split('/').pop();
+        if (!pageName || pageName === '') pageName = 'index.html';
+        const publicFiles = ['index.html', 'login.html', 'signup.html'];
+        if (!currentUser && !publicFiles.includes(pageName)) {
+          window.location.replace('login.html?redirect=' + encodeURIComponent(pageName));
+        }
+      })();
+    </script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar removed -->
+
+    
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top py-1" style="background-color: transparent;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-rose-gold" href="index.html" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; line-height: 1;">
+                <i class="fa-solid fa-seedling"></i>
+                <div class="d-flex flex-column">
+                    <span>Bloom & Bliss</span>
+                    <span style="font-family: 'Poppins', sans-serif; font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; color: #888;">Floral Boutique</span>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-4 text-rose-gold"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="occasions.html">Occasions</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-medium" href="contact.html">Contact</a></li>
+                </ul>
+                
+                                <ul class="navbar-nav nav-icons flex-row justify-content-center mt-3 mt-lg-0 gap-4 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="wishlist.html" aria-label="Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                            <span id="wishlist-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5 position-relative" href="cart.html" aria-label="Cart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: var(--color-rose-gold); font-size: 0.6rem; padding: 0.35em 0.5em;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fs-5" href="login.html" aria-label="User Profile"><i class="fa-regular fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-5" style="padding-top: 100px;">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="collections.html" class="text-muted text-decoration-none">Shop</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-muted text-decoration-none">Roses</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Pink Elegance Bouquet</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Product Detail -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Product Images -->
+                <div class="col-md-6 fade-up">
+                    <div class="mb-3 rounded-4 overflow-hidden shadow-sm">
+                        <img id="mainImage" src="https://images.unsplash.com/photo-1563241527-3004b7be823c?auto=format&fit=crop&q=80&w=800&h=1000" class="img-fluid w-100 object-fit-cover" style="height: 600px;" alt="Pink Elegance Bouquet">
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <img src="https://images.unsplash.com/photo-1563241527-3004b7be823c?auto=format&fit=crop&q=80&w=200&h=200" class="img-fluid rounded-3 cursor-pointer border border-2 border-primary thumbnail-image" alt="Thumbnail 1" onclick="document.getElementById('mainImage').src=this.src; document.querySelectorAll('.thumbnail-image').forEach(el=>el.classList.remove('border-primary')); this.classList.add('border-primary');" style="cursor: pointer;">
+                        </div>
+                        <div class="col-3">
+                            <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&q=80&w=200&h=200" class="img-fluid rounded-3 cursor-pointer border border-2 border-transparent thumbnail-image" alt="Thumbnail 2" onclick="document.getElementById('mainImage').src=this.src; document.querySelectorAll('.thumbnail-image').forEach(el=>el.classList.remove('border-primary')); this.classList.add('border-primary');" style="cursor: pointer;">
+                        </div>
+                        <div class="col-3">
+                            <img src="https://images.unsplash.com/photo-1517585507519-86ab4ec40081?auto=format&fit=crop&q=80&w=200&h=200" class="img-fluid rounded-3 cursor-pointer border border-2 border-transparent thumbnail-image" alt="Thumbnail 3" onclick="document.getElementById('mainImage').src=this.src; document.querySelectorAll('.thumbnail-image').forEach(el=>el.classList.remove('border-primary')); this.classList.add('border-primary');" style="cursor: pointer;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="col-md-6 fade-up delay-200">
+                    <span class="badge bg-blush text-rose-gold mb-2 px-3 py-2 rounded-pill">Best Seller</span>
+                    <h1 class="mb-2">Pink Elegance Bouquet</h1>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="product-rating text-warning me-2">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-muted">(128 Reviews)</span>
+                    </div>
+                    
+                    <div class="fs-2 fw-semibold text-rose-gold mb-4">$85.00</div>
+                    
+                    <p class="text-muted mb-4">A stunning arrangement of premium blush pink roses, delicate lisianthus, and fresh eucalyptus. Hand-tied with silk ribbon and presented in our signature kraft paper wrap. Perfect for expressing your deepest affections.</p>
+                    
+                    <hr class="my-4 border-light">
+                    
+                    <!-- Add-ons -->
+                    <h5 class="mb-3">Add a Special Touch</h5>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <input type="checkbox" class="btn-check" id="addon1" autocomplete="off">
+                        <label class="btn btn-outline rounded-pill px-4" for="addon1">+ Greeting Card ($5)</label>
+
+                        <input type="checkbox" class="btn-check" id="addon2" autocomplete="off">
+                        <label class="btn btn-outline rounded-pill px-4" for="addon2">+ Artisan Chocolates ($15)</label>
+
+                        <input type="checkbox" class="btn-check" id="addon3" autocomplete="off">
+                        <label class="btn btn-outline rounded-pill px-4" for="addon3">+ Luxury Vase ($25)</label>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
+                        <div class="input-group" style="width: 130px;">
+                            <button class="btn btn-outline-secondary border" type="button" onclick="const q=document.getElementById('quantity'); if(q.value>1)q.value--;">-</button>
+                            <input type="text" id="quantity" class="form-control text-center border-start-0 border-end-0" value="1" readonly>
+                            <button class="btn btn-outline-secondary border" type="button" onclick="const q=document.getElementById('quantity'); q.value++;">+</button>
+                        </div>
+                        <button class="btn btn-primary flex-grow-1">Add to Cart - $85.00</button>
+                        <button class="btn btn-outline-secondary btn-wishlist d-flex align-items-center justify-content-center" style="width: 50px;" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    
+                    <!-- Meta -->
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><i class="fa-solid fa-truck-fast me-2 text-rose-gold"></i> Same-day delivery available for orders before 2 PM</li>
+                        <li class="mb-2"><i class="fa-solid fa-leaf me-2 text-rose-gold"></i> Guaranteed freshness for 7 days</li>
+                        <li><i class="fa-solid fa-shield-check me-2 text-rose-gold"></i> Secure checkout</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="row mt-5 pt-4 fade-up">
+                <div class="col-12">
+                    <ul class="nav nav-tabs justify-content-center border-0 mb-4" id="productTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active border-0 text-dark fw-medium fs-5 bg-transparent" style="border-bottom: 2px solid var(--color-rose-gold) !important;" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab">Description</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link border-0 text-muted fw-medium fs-5 bg-transparent" id="meaning-tab" data-bs-toggle="tab" data-bs-target="#meaning" type="button" role="tab" onclick="document.querySelectorAll('#productTabs .nav-link').forEach(el=>el.style.borderBottom='none'); this.style.borderBottom='2px solid var(--color-rose-gold)';">Flower Meaning</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link border-0 text-muted fw-medium fs-5 bg-transparent" id="delivery-tab" data-bs-toggle="tab" data-bs-target="#delivery" type="button" role="tab" onclick="document.querySelectorAll('#productTabs .nav-link').forEach(el=>el.style.borderBottom='none'); this.style.borderBottom='2px solid var(--color-rose-gold)';">Delivery Info</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="productTabsContent">
+                        <div class="tab-pane fade show active text-center max-w-800 mx-auto" style="max-width: 800px; margin: 0 auto;" id="desc" role="tabpanel">
+                            <p class="text-muted">The Pink Elegance Bouquet is our signature arrangement, designed to evoke feelings of grace, gentleness, and joy. Each rose is hand-selected by our expert florists for its perfect bloom and color gradient. The addition of lisianthus adds a whimsical texture, while the eucalyptus provides a subtle, calming fragrance.</p>
+                            <p class="text-muted">Arrives in beautiful eco-friendly packaging, complete with flower food and care instructions to ensure maximum longevity.</p>
+                        </div>
+                        <div class="tab-pane fade text-center max-w-800 mx-auto" style="max-width: 800px; margin: 0 auto;" id="meaning" role="tabpanel">
+                            <p class="text-muted"><strong>Pink Roses:</strong> Symbolize gratitude, grace, and joy. They are a gentle way to say "Thank You" or to express admiration.<br>
+                            <strong>Lisianthus:</strong> Represent appreciation, charisma, and charm.<br>
+                            <strong>Eucalyptus:</strong> Brings a sense of peace and healing.</p>
+                        </div>
+                        <div class="tab-pane fade text-center max-w-800 mx-auto" style="max-width: 800px; margin: 0 auto;" id="delivery" role="tabpanel">
+                            <p class="text-muted">We offer premium hand-delivery to ensure your flowers arrive in pristine condition. Same-day delivery is available for local zip codes if ordered before 2:00 PM local time. All deliveries include real-time tracking so you know exactly when your gift arrives.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="bg-beige mt-5 pt-5 pb-5">
+        <div class="container">
+            <h3 class="text-center mb-5 fade-up">You May Also Like</h3>
+            <div class="row g-4">
+                <!-- Related 1 -->
+                <div class="col-12 col-sm-6 col-lg-3 fade-up delay-100">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&q=80&w=600&h=720" alt="Red Romance">
+                            <div class="product-actions">
+                                <a href="product.html" class="btn btn-primary btn-sm flex-grow-1">View Details</a>
+                            </div>
+                        </div>
+                        <div class="product-info pb-3">
+                            <h4 class="product-title fs-5"><a href="product.html">Red Romance</a></h4>
+                            <div class="product-price fs-6">$95.00</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Related 2 -->
+                <div class="col-12 col-sm-6 col-lg-3 fade-up delay-200">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1502977249166-e81148928f05?auto=format&fit=crop&q=80&w=600&h=720" alt="White Lily Basket">
+                            <div class="product-actions">
+                                <a href="product.html" class="btn btn-primary btn-sm flex-grow-1">View Details</a>
+                            </div>
+                        </div>
+                        <div class="product-info pb-3">
+                            <h4 class="product-title fs-5"><a href="product.html">White Lily Basket</a></h4>
+                            <div class="product-price fs-6">$75.00</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Related 3 -->
+                <div class="col-12 col-sm-6 col-lg-3 fade-up delay-300">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1490750967868-88cb45ce8aca?auto=format&fit=crop&q=80&w=600&h=720" alt="Spring Blossom">
+                            <div class="product-actions">
+                                <a href="product.html" class="btn btn-primary btn-sm flex-grow-1">View Details</a>
+                            </div>
+                        </div>
+                        <div class="product-info pb-3">
+                            <h4 class="product-title fs-5"><a href="product.html">Spring Blossom</a></h4>
+                            <div class="product-price fs-6">$65.00</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Related 4 -->
+                <div class="col-12 col-sm-6 col-lg-3 fade-up delay-400">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1587522591605-7286d9a4f4e7?auto=format&fit=crop&q=80&w=600&h=720" alt="Luxury Rose Box">
+                            <div class="product-actions">
+                                <a href="product.html" class="btn btn-primary btn-sm flex-grow-1">View Details</a>
+                            </div>
+                        </div>
+                        <div class="product-info pb-3">
+                            <h4 class="product-title fs-5"><a href="product.html">Luxury Rose Box</a></h4>
+                            <div class="product-price fs-6">$145.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-0">
+        <!-- Footer content same as index.html -->
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <a href="index.html" class="footer-brand text-rose-gold">Bloom & Bliss</a>
+                    <p class="mb-4 text-muted" style="max-width: 300px;">Premium flowers and thoughtful gifts crafted with love. Bringing elegance to your everyday moments.</p>
+                </div>
+                <!-- Quick links etc simplified for brevity -->
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">&copy; 2026 Bloom & Bliss. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
